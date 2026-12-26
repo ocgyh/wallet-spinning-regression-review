@@ -164,7 +164,7 @@ No work begins before payment confirmation.
 For a fixed-scope review, contact me through:
 
 * Telegram: [@lahrd](https://t.me/lahrd)
-* X: [@ocgyh](https://x.com/ocgyh)
+* X: [@ocgyh](https://x.com/ocygh)
 * Email: vs2578576@gmail.com
 
 Please include:
