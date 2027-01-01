@@ -2,10 +2,9 @@
 
 Independent security review of wallet signing flows and Web3 integrations.
 
-Focus: TypeScript, JavaScript, Solidity, EIP-712, `personal_sign`, wallet SDKs, session/iframe flows, and signing-related application logic.
+**Focus:** TypeScript, JavaScript, Solidity, EIP-712, `personal_sign`, wallet SDKs, session/iframe flows, and signing-related application logic.
 
 ## Technical Focus
-
 - EIP-712 typed-data construction and validation.
 - Consistency between displayed and signed payloads.
 - `personal_sign` request handling.
@@ -15,15 +14,12 @@ Focus: TypeScript, JavaScript, Solidity, EIP-712, `personal_sign`, wallet SDKs, 
 - Solidity application-level logic and accounting invariants.
 
 ## Fixed-Scope Pilot
-
 - **Fee:** \$150 USDC fixed scope.
 - **Payment options:** Split (\$75 + \$75 USDC) for first-time teams or Full Prepayment (\$150 USDC) upfront.
 - **Delivery:** Within 48 hours after scope confirmation, code access, and initial payment.
 
-### Included
-
+## Included
 One fixed-scope review covers:
-
 - One repository.
 - One agreed commit SHA.
 - One wallet signing, session, or iframe flow.
@@ -35,11 +31,10 @@ One fixed-scope review covers:
 
 The exact signing flow and files are agreed in writing before work begins.
 
-### Not Included
-
+## Not Included
 - Full repository, protocol, or smart contract audit.
 - Formal verification or guaranteed vulnerability discovery.
-- Bug bounty triage, vulnerability disclosure management, or security@ intake.
+- Bug bounty triage, vulnerability disclosure management, or `security@` intake.
 - Review of additional repositories, commit revisions, or unrelated signing flows.
 - Production penetration testing, live wallet transactions, or unauthorized testing.
 - Implementation of fixes, deployment, infrastructure review, or ongoing monitoring.
@@ -47,17 +42,11 @@ The exact signing flow and files are agreed in writing before work begins.
 Additional work requires a separate scope and price.
 
 ## Demonstration 1: TypeScript + Vitest
+Example regression tests for signing payload consistency and origin validation. These tests illustrate expected security properties; the imported functions represent the target project's implementation.
 
-Example regression tests for signing payload consistency and origin validation.
-
-These tests illustrate expected security properties. The imported functions represent the target project’s implementation.
-
-```typescript
+```ts
 import { describe, expect, it } from "vitest";
-import {
-  buildSigningPayload,
-  assertAllowedOrigin,
-} from "../src/signing";
+import { assertAllowedOrigin, buildSigningPayload } from "../src/signing";
 
 describe("wallet signing regression", () => {
   it("keeps the signed chain ID consistent", () => {
@@ -72,28 +61,21 @@ describe("wallet signing regression", () => {
 
   it("rejects an untrusted origin", () => {
     expect(() =>
-      assertAllowedOrigin(
-        "[https://untrusted.example](https://untrusted.example)",
-        ["[https://wallet.example](https://wallet.example)"]
-      )
+      assertAllowedOrigin("https://untrusted.example", [
+        "https://wallet.example",
+      ])
     ).toThrow();
   });
 });
 ```
 
 Properties tested:
-
 - The signing payload uses the expected chain ID.
 - An origin outside the configured allowlist is rejected.
 - Validation failures must not silently authorize a signing request.
 
-The actual test implementation depends on the target SDK’s API and data structures.
-
 ## Demonstration 2: Solidity + Foundry
-
-Example regression test for vault accounting consistency.
-
-The test checks that withdrawing funds updates the corresponding liability.
+Example regression test for vault accounting consistency. The test checks that withdrawing funds updates the corresponding liability.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -129,15 +111,12 @@ contract VaultAccountingRegressionTest is Test {
 ```
 
 Property tested:
-
 - Recorded liabilities must remain consistent with outstanding user balances after withdrawals.
 
-`ExampleVault` is a placeholder for the reviewed implementation. The test must be adapted to the target contract’s actual interface and accounting model.
+`ExampleVault` is a placeholder for the reviewed implementation and must be adapted to the target contract's interface and accounting model.
 
 ## Deliverables & Completion Criteria
-
 The client receives:
-
 1. `security-review.md` — concise technical report (scope, methodology, findings/evidence, limitations).
 2. Reproducible regression tests for the agreed scope (Vitest / Foundry).
 3. Reproduction instructions and test run output (including any failing/reproducing cases if a defect is present).
@@ -146,31 +125,25 @@ The client receives:
 Completion is defined by delivery of the artifacts above for the agreed commit and environment — not by "all tests passing" if a real regression is reproduced. A report may contain no confirmed vulnerabilities; in that case, it documents the checks performed, tested properties, and limitations.
 
 ## Engagement Process
-
 1. Agree on the repository, commit SHA, and signing/session/iframe flow.
 2. Confirm the fixed scope, payment option, and refund/abort terms (e.g., if access or environment is blocked).
-3. Receive initial payment ($75 USDC for split or $150 USDC for full prepayment).
+3. Receive initial payment (\$75 USDC for split or \$150 USDC for full prepayment).
 4. Receive the required code/repo access.
 5. Perform the review and prepare regression tests.
-6. Deliver the report and test artifacts within 48 hours (and collect the remaining $75 USDC if using Option A).
+6. Deliver the report and test artifacts within 48 hours (and collect the remaining \$75 USDC if using Option A).
 
 ## Pricing & Terms
-
-Fixed scope: **1 repo · 1 commit · 1 signing/session/iframe flow** · 48h async delivery.
-
-- **Option A — Split Payment ($75 + $75 USDC)** *(recommended for first-time teams)*: $75 upfront, $75 upon delivery of the reproduction tests and `security-review.md`.
-- **Option B — Full Prepayment ($150 USDC)**: 100% upfront with written scope confirmation.
+Fixed scope: 1 repo · 1 commit · 1 signing/session/iframe flow · 48h async delivery.
+- **Option A — Split Payment (\$75 + \$75 USDC)** (recommended for first-time teams): \$75 upfront, \$75 upon delivery of the reproduction tests and `security-review.md`.
+- **Option B — Full Prepayment (\$150 USDC):** 100% upfront with written scope confirmation.
 
 ## Contact
-
-For a fixed-scope review, contact me through:
-
-- Telegram: [@lahrd](https://t.me/lahrd)
-- X: [@ocgyh](https://x.com/ocygh)
+For a fixed-scope review, contact via:
+- Telegram: @lahrd
+- X: @ocgyh
 - Email: vs2578576@gmail.com
 
-Please include:
-
+Include:
 - Repository URL.
 - Commit SHA or target branch.
 - Signing/session/iframe flow to be reviewed.
